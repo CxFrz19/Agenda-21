@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Agenda 21 - Politica Ambiental Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-dark: #1a6b3c;
+    --green-mid: #2ecc71;
+    --green-light: #a8f0c6;
+    --teal: #00b894;
+    --sky: #00cec9;
+    --yellow: #f9ca24;
+    --orange: #f0932b;
+    --cream: #f9fff5;
+    --white: #ffffff;
+    --dark: #1a2e1e;
+    --text: #2d4a35;
+    --shadow: 0 20px 60px rgba(46,204,113,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #e8f5e9; }
+  ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 10px; }
+
+  /* ===== LOADER ===== */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--green-dark);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-circle {
+    width: 80px; height: 80px;
+    border: 6px solid rgba(255,255,255,0.2);
+    border-top-color: var(--green-light);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  .loader-text {
+    color: var(--green-light);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(46,204,113,0.15);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled { padding: 0.7rem 3rem; box-shadow: 0 6px 30px rgba(0,0,0,0.1); }
+  .nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--green-dark);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 0.4rem 0;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--green-mid);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--green-dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-btn {
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(26,107,60,0.3);
+  }
+  .nav-btn:hover { background: var(--teal); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,184,148,0.4); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8f8f0 0%, #d1f4e4 40%, #c8f0e8 100%);
+  }
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: floatBlob 8s ease-in-out infinite;
+  }
+  .hero-bg-blob.b1 { width: 500px; height: 500px; background: #a8edca; top: -100px; right: -100px; animation-delay: 0s; }
+  .hero-bg-blob.b2 { width: 350px; height: 350px; background: #b3f0e0; bottom: 50px; left: -80px; animation-delay: 3s; }
+  .hero-bg-blob.b3 { width: 250px; height: 250px; background: #f9e88a; top: 50%; left: 40%; animation-delay: 5s; }
+  @keyframes floatBlob {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(20px,-30px) scale(1.05); }
+    66% { transform: translate(-15px,20px) scale(0.95); }
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-mid);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.8s ease 0.2s both;
+  }
+  .hero-title .highlight {
+    color: var(--teal);
+    position: relative;
+  }
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 6px;
+    background: var(--yellow);
+    border-radius: 3px;
+    transform-origin: left;
+    animation: underlineGrow 1s ease 1s both;
+  }
+  @keyframes underlineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-desc {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    opacity: 0.85;
+    animation: slideDown 0.8s ease 0.4s both;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: slideDown 0.8s ease 0.6s both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-dark), var(--teal));
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 8px 30px rgba(26,107,60,0.35);
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(26,107,60,0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--green-dark);
+    border: 2.5px solid var(--green-dark);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { background: var(--green-dark); color: white; transform: translateY(-4px); }
+
+  /* Hero Stats */
+  .hero-stats {
+    display: flex; gap: 2rem;
+    margin-top: 3rem;
+    animation: slideDown 0.8s ease 0.8s both;
+  }
+  .stat-item { text-align: left; }
+  .stat-num { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green-dark); }
+  .stat-label { font-size: 0.8rem; font-weight: 700; color: var(--text); opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Hero Image Grid */
+  .hero-visuals {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    padding-left: 2rem;
+    animation: fadeIn 1s ease 0.5s both;
+  }
+  .hero-img-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .hero-img-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 60px rgba(0,0,0,0.25); }
+  .hero-img-card.tall { grid-row: span 2; }
+  .hero-img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-img-card.tall img { height: 100%; min-height: 380px; }
+  .hero-img-card:not(.tall) img { height: 180px; }
+  .img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,107,60,0.6) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex; align-items: flex-end; padding: 1rem;
+  }
+  .hero-img-card:hover .img-overlay { opacity: 1; }
+  .img-overlay span { color: white; font-weight: 700; font-size: 0.85rem; }
+
+  /* ===== SECTION COMMONS ===== */
+  section { padding: 6rem 5rem; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(46,204,113,0.15);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--teal); }
+  .section-sub {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    opacity: 0.75;
+    max-width: 550px;
+    line-height: 1.8;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+
+  /* ===== ABOUT SECTION ===== */
+  #about { background: white; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-main-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    display: block;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    background: linear-gradient(135deg, var(--green-dark), var(--teal));
+    color: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(26,107,60,0.4);
+    text-align: center;
+    min-width: 130px;
+  }
+  .about-badge strong { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 800; display: block; }
+  .about-badge span { font-size: 0.75rem; font-weight: 700; opacity: 0.85; letter-spacing: 1px; }
+  .about-float-card {
+    position: absolute;
+    top: -20px; left: -20px;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .float-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .float-icon svg { width: 22px; height: 22px; fill: white; }
+  .float-text strong { display: block; font-weight: 800; font-size: 0.9rem; color: var(--dark); }
+  .float-text span { font-size: 0.75rem; color: var(--text); opacity: 0.7; }
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--cream);
+    border-radius: 14px;
+    border-left: 4px solid var(--green-mid);
+    transition: all 0.3s ease;
+  }
+  .feature-item:hover { background: #e8faf0; transform: translateX(6px); border-left-color: var(--teal); }
+  .feature-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--green-mid), var(--teal));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-icon svg { width: 18px; height: 18px; fill: white; }
+  .feature-text strong { display: block; font-weight: 800; font-size: 0.95rem; color: var(--dark); }
+  .feature-text span { font-size: 0.85rem; color: var(--text); opacity: 0.75; }
+
+  /* ===== PILLARS SECTION ===== */
+  #pillars { background: linear-gradient(135deg, #f0fdf4 0%, #e8faf5 100%); }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .pillar-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .pillar-card:hover::before { transform: scaleX(1); }
+  .pillar-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+  .pillar-img {
+    width: 100%; height: 200px;
+    object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+  }
+  .pillar-card:hover .pillar-img { transform: scale(1.06); }
+  .pillar-body { padding: 1.8rem; }
+  .pillar-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(46,204,113,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .pillar-title { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 0.6rem; }
+  .pillar-desc { font-size: 0.9rem; color: var(--text); opacity: 0.75; line-height: 1.7; }
+  .pillar-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: rgba(46,204,113,0.12);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== TIMELINE SECTION ===== */
+  #timeline { background: white; }
+  .timeline-wrap { position: relative; margin-top: 3.5rem; }
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--green-mid), var(--teal), var(--sky));
+    border-radius: 3px;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 3rem;
+    align-items: center;
+  }
+  .timeline-item:nth-child(even) .tl-content { grid-column: 3; }
+  .timeline-item:nth-child(even) .tl-empty { grid-column: 1; grid-row: 1; }
+  .tl-content {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.07);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .tl-content:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.12); transform: scale(1.02); }
+  .tl-year {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--green-mid);
+    margin-bottom: 0.4rem;
+    line-height: 1;
+  }
+  .tl-title { font-weight: 800; font-size: 1rem; color: var(--dark); margin-bottom: 0.5rem; }
+  .tl-desc { font-size: 0.88rem; color: var(--text); opacity: 0.75; line-height: 1.7; }
+  .tl-dot {
+    width: 22px; height: 22px;
+    background: white;
+    border: 4px solid var(--green-mid);
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+    box-shadow: 0 0 0 6px rgba(46,204,113,0.15);
+    transition: all 0.3s ease;
+  }
+  .timeline-item:hover .tl-dot { background: var(--green-mid); box-shadow: 0 0 0 10px rgba(46,204,113,0.2); }
+  .tl-empty { display: block; }
+  .timeline-item:nth-child(even) { direction: rtl; }
+  .timeline-item:nth-child(even) .tl-content { direction: ltr; }
+
+  /* ===== GOALS SECTION ===== */
+  #goals { background: linear-gradient(135deg, var(--green-dark) 0%, #0d4e2e 50%, #0a3d2b 100%); position: relative; overflow: hidden; }
+  #goals::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  #goals .section-tag { background: rgba(255,255,255,0.15); color: white; }
+  #goals .section-title { color: white; }
+  #goals .section-sub { color: rgba(255,255,255,0.75); }
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .goal-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+  }
+  .goal-card::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-mid), var(--yellow));
+    transition: width 0.4s ease;
+    border-radius: 0 0 3px 3px;
+  }
+  .goal-card:hover::before { width: 80%; }
+  .goal-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-8px); border-color: rgba(255,255,255,0.25); }
+  .goal-icon-wrap {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .goal-card:hover .goal-icon-wrap { transform: scale(1.15) rotate(5deg); }
+  .goal-icon-wrap svg { width: 34px; height: 34px; }
+  .goal-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: white; margin-bottom: 0.6rem; }
+  .goal-desc { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+  /* ===== GALLERY SECTION ===== */
+  #gallery { background: var(--cream); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 1rem;
+    margin-top: 3.5rem;
+  }
+  .gallery-item {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  .gallery-item.featured { grid-column: span 2; grid-row: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.1); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,107,60,0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-overlay h4 { color: white; font-weight: 800; font-size: 1rem; margin-bottom: 0.3rem; }
+  .gallery-item-overlay p { color: rgba(255,255,255,0.75); font-size: 0.8rem; }
+
+  /* ===== CTA SECTION ===== */
+  #cta {
+    background: linear-gradient(135deg, #e0faf0 0%, #d4f7e8 50%, #c8f0f0 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-title { font-family: 'Poppins', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--dark); margin-bottom: 1.2rem; line-height: 1.2; }
+  .cta-title span { color: var(--teal); }
+  .cta-desc { font-size: 1.05rem; font-weight: 500; color: var(--text); opacity: 0.8; margin-bottom: 2.5rem; line-height: 1.8; }
+  .cta-form { display: flex; gap: 0.8rem; max-width: 480px; margin: 0 auto; }
+  .cta-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2.5px solid rgba(46,204,113,0.3);
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark);
+    background: white;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .cta-input:focus { border-color: var(--teal); }
+  .cta-form .btn-primary { flex-shrink: 0; padding: 1rem 1.8rem; }
+  .cta-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: floatBlob 10s ease-in-out infinite;
+  }
+  .cta-bg-circle.c1 { width: 400px; height: 400px; background: var(--green-light); top: -150px; left: -100px; }
+  .cta-bg-circle.c2 { width: 300px; height: 300px; background: #b3f0e4; bottom: -100px; right: -50px; animation-delay: 4s; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 5rem 2rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+  .footer-brand p { margin-top: 0.8rem; font-size: 0.88rem; line-height: 1.8; max-width: 280px; }
+  .footer-logo { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.4rem; color: white; }
+  .footer-logo span { color: var(--green-mid); }
+  .footer-col h4 { font-weight: 800; font-size: 0.9rem; color: white; margin-bottom: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--green-mid); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.82rem; opacity: 0.5; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+  .reveal { opacity: 0; transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.from-bottom { transform: translateY(50px); }
+  .reveal.from-left { transform: translateX(-50px); }
+  .reveal.from-right { transform: translateX(50px); }
+  .reveal.visible { opacity: 1; transform: translate(0); }
+
+  /* ===== COUNTER ANIMATION ===== */
+  .counter { font-variant-numeric: tabular-nums; }
+
+  /* ===== PROGRESS BARS ===== */
+  .progress-section { margin-top: 2rem; }
+  .progress-item { margin-bottom: 1.2rem; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.88rem; color: var(--dark); }
+  .progress-bar { height: 10px; background: rgba(46,204,113,0.15); border-radius: 10px; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--green-mid), var(--teal));
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ===== PARTICLE CANVAS ===== */
+  #particle-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ===== SVG WAVE ===== */
+  .wave-divider { display: block; width: 100%; line-height: 0; }
+  .wave-divider svg { display: block; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 3rem; }
+    nav { padding: 1rem 2rem; }
+    #hero { grid-template-columns: 1fr; padding: 8rem 3rem 4rem; }
+    .hero-visuals { padding-left: 0; margin-top: 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .goals-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item.featured { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .pillars-grid, .goals-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-item.featured { grid-column: span 1; grid-row: span 1; }
+    .cta-form { flex-direction: column; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .timeline-wrap::before { left: 20px; }
+    .timeline-item { grid-template-columns: 40px 1fr; gap: 1rem; direction: ltr !important; }
+    .timeline-item:nth-child(even) .tl-empty { display: none; }
+    .tl-dot { margin: 0; }
+
+
+
+ 
+
+
+
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-circle"></div>
+  <p class="loader-text">Cargando...</p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Agenda <span>21</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Que es</a></li>
+    <li><a href="#pillars">Pilares</a></li>
+    <li><a href="#timeline">Historia</a></li>
+    <li><a href="#goals">Objetivos</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Desarrollo Sustentable</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-blob b1"></div>
+  <div class="hero-bg-blob b2"></div>
+  <div class="hero-bg-blob b3"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Plan Global de Accion Sostenible</div>
+    <h1 class="hero-title">
+      Agenda 21:<br>
+      Un Futuro <span class="highlight">Sostenible</span><br>
+      para Todos
+    </h1>
+    <p class="hero-desc">
+      Un acuerdo historico de las Naciones Unidas que une a gobiernos, comunidades y ciudadanos en la construccion de un planeta mas verde, justo y equilibrado para las generaciones del manaña.
+    </p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">Explorar Ahora</a>
+      <a href="#pillars" class="btn-secondary">Ver Pilares</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num counter" data-target="179">0</div>
+        <div class="stat-label">Paises Firmantes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num counter" data-target="40">0</div>
+        <div class="stat-label">Capitulos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1992</div>
+        <div class="stat-label">Año de Fundacion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visuals">
+    <div class="hero-img-card tall">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80" alt="Bosque verde"/>
+      <div class="img-overlay"><span>Proteccion de Bosques</span></div>
+    </div>
+    <div class="hero-img-card">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&q=80" alt="Energia solar"/>
+      <div class="img-overlay"><span>Energia Renovable</span></div>
+    </div>
+    <div class="hero-img-card">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&q=80" alt="Agricultura"/>
+      <div class="img-overlay"><span>Agricultura Sostenible</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-divider" style="background:#e0f7ea;">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:80px;">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal from-left">
+      <img class="about-main-img" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700&q=80" alt="Naturaleza sostenible"/>
+      <div class="about-float-card">
+        <div class="float-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div class="float-text">
+          <strong>Accion Local</strong>
+          <span>Cambio Global</span>
+        </div>
+      </div>
+      <div class="about-badge">
+        <strong>40</strong>
+        <span>Capitulos de Accion</span>
+      </div>
+    </div>
+
+    <div class="reveal from-right">
+      <div class="section-tag">Que es la Agenda 21</div>
+      <h2 class="section-title">Un Plan de <span>Accion</span> para el Planeta</h2>
+      <p style="font-size:1rem;font-weight:500;color:var(--text);opacity:0.8;line-height:1.9;margin-bottom:1.5rem;">
+        La Agenda 21 es un programa de accion de las Naciones Unidas, adoptado en la Cumbre de la Tierra de Rio de Janeiro en 1992. Es un documento estrategico no vinculante que aborda los desafios del desarrollo sostenible a nivel mundial, nacional y local.
+      </p>
+      <p style="font-size:1rem;font-weight:500;color:var(--text);opacity:0.8;line-height:1.9;margin-bottom:1.5rem;">
+        Su nombre hace referencia a la agenda para el siglo XXI, con una vision de largo plazo que integra la proteccion ambiental, el desarrollo economico y la equidad social como pilares inseparables.
+      </p>
+
+      <div class="progress-section">
+        <div class="progress-item">
+          <div class="progress-label"><span>Participacion Gubernamental</span><span>94%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="94"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Implementacion de Politicas</span><span>78%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="78"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Reduccion de Emisiones</span><span>61%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-width="61"></div></div>
+        </div>
+      </div>
+
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.71C7 18 9 12.11 17 8zM18.37 3.37L21 2l-2.63 3.34C18.14 7.5 16 9 16 9l-1-1.27C16.5 6.19 17.5 4.83 18.37 3.37zM2 10c1.61 2.06 4.36 4 8 4-4 1-7 4-7 4h14s-3-3-7-4c3.64 0 6.39-1.94 8-4H2z"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Gestion Ambiental Integrada</strong>
+            <span>Incorporacion de criterios ambientales en todas las politicas de desarrollo.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Participacion Ciudadana</strong>
+            <span>Involucramiento activo de todos los sectores de la sociedad civil.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Educacion y Conciencia</strong>
+            <span>Programas para fomentar el conocimiento ambiental desde las bases.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:white;">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:80px;">
+    <path d="M0,0 C480,80 960,0 1440,60 L1440,80 L0,80 Z" fill="#f0fdf4"/>
+  </svg>
+</div>
+
+<!-- PILLARS SECTION -->
+<section id="pillars">
+  <div class="text-center">
+    <div class="section-tag reveal">Los Tres Pilares</div>
+    <h2 class="section-title reveal">Fundamentos del <span>Desarrollo Sostenible</span></h2>
+    <p class="section-sub reveal">La Agenda 21 se estructura sobre tres dimensiones interdependientes que deben avanzar de manera equilibrada.</p>
+  </div>
+
+  <div class="pillars-grid">
+    <div class="pillar-card reveal from-bottom" style="transition-delay:0.1s">
+      <img class="pillar-img" src="https://i.pinimg.com/736x/ac/bc/88/acbc885b7b3b5e5b807b25ccc79f8467.jpg" alt="Medio Ambiente"/>
+      <div class="pillar-body">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">Dimension Ambiental</h3>
+        <p class="pillar-desc">Proteccion y conservacion de los ecosistemas, biodiversidad y recursos naturales para garantizar la salud del planeta a largo plazo.</p>
+        <span class="pillar-tag">Ecosistemas</span>
+      </div>
+    </div>
+    <div class="pillar-card reveal from-bottom" style="transition-delay:0.25s">
+      <img class="pillar-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&q=80" alt="Economia sostenible"/>
+      <div class="pillar-body">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Dimension Economica</h3>
+        <p class="pillar-desc">Desarrollo de modelos economicos que generen prosperidad sin comprometer los recursos naturales de las generaciones futuras.</p>
+        <span class="pillar-tag">Economia Verde</span>
+      </div>
+    </div>
+    <div class="pillar-card reveal from-bottom" style="transition-delay:0.4s">
+      <img class="pillar-img" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=500&q=80" alt="Social"/>
+      <div class="pillar-body">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">Dimension Social</h3>
+        <p class="pillar-desc">Equidad, justicia y bienestar social como ejes centrales. Erradicacion de la pobreza y acceso universal a servicios basicos de calidad.</p>
+        <span class="pillar-tag">Equidad</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#f0fdf4;">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:80px;">
+    <path d="M0,60 C360,0 1080,80 1440,20 L1440,80 L0,80 Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- TIMELINE SECTION -->
+<section id="timeline">
+  <div class="text-center">
+    <div class="section-tag reveal">Historia</div>
+    <h2 class="section-title reveal">Hitos <span>Historicos</span></h2>
+    <p class="section-sub reveal">Un recorrido por los momentos clave que definieron la politica ambiental global.</p>
+  </div>
+
+  <div class="timeline-wrap">
+    <div class="timeline-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">1972</div>
+        <h4 class="tl-title">Conferencia de Estocolmo</h4>
+        <p class="tl-desc">Primera conferencia de la ONU sobre el medio ambiente humano. Se reconoce por primera vez el problema ambiental a escala global.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-year">1987</div>
+        <h4 class="tl-title">Informe Brundtland</h4>
+        <p class="tl-desc">Se define por primera vez el concepto de "Desarrollo Sostenible": satisfacer las necesidades del presente sin comprometer las del futuro.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">1992</div>
+        <h4 class="tl-title">Cumbre de Rio - Nacimiento de la Agenda 21</h4>
+        <p class="tl-desc">179 paises adoptan la Agenda 21 en Rio de Janeiro. El mayor acuerdo ambiental de la historia hasta ese momento.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-year">2002</div>
+        <h4 class="tl-title">Cumbre de Johannesburgo</h4>
+        <p class="tl-desc">Evaluacion de avances a 10 anos de Rio. Se fortalecen los compromisos y se crean nuevos marcos de accion ambiental.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="tl-content">
+        <div class="tl-year">2015</div>
+        <h4 class="tl-title">Agenda 2030 y los ODS</h4>
+        <p class="tl-desc">La ONU adopta los 17 Objetivos de Desarrollo Sostenible, herederos directos de la Agenda 21, con metas concretas para el 2030.</p>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-empty"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-year">2021</div>
+        <h4 class="tl-title">COP26 - Glasgow</h4>
+        <p class="tl-desc">Los compromisos de la Agenda 21 cobran mayor urgencia. Acuerdos historicos para limitar el calentamiento global a 1.5 grados Celsius.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:white;">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:80px;">
+    <path d="M0,20 C480,80 960,0 1440,50 L1440,80 L0,80 Z" fill="#1a6b3c"/>
+  </svg>
+</div>
+
+<!-- GOALS SECTION -->
+<section id="goals">
+  <div class="text-center" style="position:relative;z-index:2">
+    <div class="section-tag reveal">Objetivos Clave</div>
+    <h2 class="section-title reveal">Areas de <span style="color:var(--green-light)">Accion</span> Prioritaria</h2>
+    <p class="section-sub reveal" style="color:rgba(255,255,255,0.7)">La Agenda 21 define areas criticas de intervencion para transformar nuestra relacion con el planeta.</p>
+  </div>
+
+  <div class="goals-grid" style="position:relative;z-index:2">
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.05s">
+      <div class="goal-icon-wrap" style="background:rgba(46,204,113,0.2)">
+        <svg viewBox="0 0 24 24" fill="#2ecc71"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.71C7 18 9 12.11 17 8zM18.37 3.37L21 2l-2.63 3.34C18.14 7.5 16 9 16 9l-1-1.27C16.5 6.19 17.5 4.83 18.37 3.37z M2 10c1.61 2.06 4.36 4 8 4-4 1-7 4-7 4h14s-3-3-7-4c3.64 0 6.39-1.94 8-4H2z"/></svg>
+      </div>
+      <h3 class="goal-title">Biodiversidad</h3>
+      <p class="goal-desc">Conservacion de ecosistemas y especies. Proteccion de la riqueza biologica del planeta.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.15s">
+      <div class="goal-icon-wrap" style="background:rgba(249,202,36,0.2)">
+        <svg viewBox="0 0 24 24" fill="#f9ca24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+      </div>
+      <h3 class="goal-title">Energia Limpia</h3>
+      <p class="goal-desc">Transicion hacia fuentes de energia renovables y tecnologias limpias.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.25s">
+      <div class="goal-icon-wrap" style="background:rgba(0,206,201,0.2)">
+        <svg viewBox="0 0 24 24" fill="#00cec9"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </div>
+      <h3 class="goal-title">Oceanos</h3>
+      <p class="goal-desc">Proteccion de los mares y recursos marinos frente a la contaminacion y sobreexplotacion.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.35s">
+      <div class="goal-icon-wrap" style="background:rgba(240,147,43,0.2)">
+        <svg viewBox="0 0 24 24" fill="#f0932b"><path d="M4 10v7h3v-7H4zm6.5 0v7h3v-7h-3zM2 22h19v-3H2v3zm15-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg>
+      </div>
+      <h3 class="goal-title">Ciudades Sostenibles</h3>
+      <p class="goal-desc">Planificacion urbana inteligente que integre el bienestar humano con la naturaleza.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.45s">
+      <div class="goal-icon-wrap" style="background:rgba(168,240,198,0.2)">
+        <svg viewBox="0 0 24 24" fill="#a8f0c6"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+      </div>
+      <h3 class="goal-title">Residuos y Reciclaje</h3>
+      <p class="goal-desc">Gestion eficiente de residuos solidos y fomento de la economia circular.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.55s">
+      <div class="goal-icon-wrap" style="background:rgba(46,204,113,0.2)">
+        <svg viewBox="0 0 24 24" fill="#2ecc71"><path d="M12 3L2 12h3v8h6v-5h2v5h6v-8h3L12 3zm0 12.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      </div>
+      <h3 class="goal-title">Agua y Saneamiento</h3>
+      <p class="goal-desc">Acceso universal al agua potable y sistemas de saneamiento adecuados para todos.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.65s">
+      <div class="goal-icon-wrap" style="background:rgba(249,202,36,0.2)">
+        <svg viewBox="0 0 24 24" fill="#f9ca24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+      </div>
+      <h3 class="goal-title">Educacion Ambiental</h3>
+      <p class="goal-desc">Formacion de conciencia ecologica desde edades tempranas en todos los niveles educativos.</p>
+    </div>
+    <div class="goal-card reveal from-bottom" style="transition-delay:0.75s">
+      <div class="goal-icon-wrap" style="background:rgba(0,206,201,0.2)">
+        <svg viewBox="0 0 24 24" fill="#00cec9"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 17l1.5 1.49z"/></svg>
+      </div>
+      <h3 class="goal-title">Monitoreo y Datos</h3>
+      <p class="goal-desc">Sistemas de seguimiento y evaluacion del progreso ambiental con datos abiertos y transparentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:#1a6b3c;">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="height:80px;">
+    <path d="M0,40 C360,0 1080,80 1440,30 L1440,80 L0,80 Z" fill="#f9fff5"/>
+  </svg>
+</div>
+
+<!-- GALLERY SECTION -->
+<section id="gallery">
+  <div class="text-center">
+    <div class="section-tag reveal">Galeria</div>
+    <h2 class="section-title reveal">La Tierra que <span>Queremos</span> Proteger</h2>
+    <p class="section-sub reveal">Imagenes que inspiran accion. Cada foto es un recordatorio del por que importa.</p>
+  </div>
+
+  <div class="gallery-grid reveal" style="margin-top:3rem">
+    <div class="gallery-item featured">
+      <img src="https://i.pinimg.com/vwebpf/1200x/72/c6/8f/72c68fcefbd1b4579677d58cf26ecf7c.webp" alt="Bosque antiguo"/>
+      <div class="gallery-item-overlay">
+        <h4>Bosques Primarios</h4>
+        <p>Pulmones vivos del planeta</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&q=80" alt="Paneles solares"/>
+      <div class="gallery-item-overlay">
+        <h4>Energia Solar</h4>
+        <p>El futuro es renovable</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=500&q=80" alt="Oceano"/>
+      <div class="gallery-item-overlay">
+        <h4>Oceanos Vivos</h4>
+        <p>70% de nuestro planeta</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80" alt="Reciclaje"/>
+      <div class="gallery-item-overlay">
+        <h4>Comunidades Verdes</h4>
+        <p>Accion desde las bases</p>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Montanas"/>
+      <div class="gallery-item-overlay">
+        <h4>Ecosistemas de Altitud</h4>
+        <p>Cumbres que inspiran</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Agenda <span>21</span></div>
+      <p>Un compromiso global con el futuro del planeta. Juntos construimos un mundo mas sostenible, justo y verde para todos.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contenido</h4>
+      <ul>
+        <li><a href="#about">Que es</a></li>
+        <li><a href="#pillars">Los Pilares</a></li>
+        <li><a href="#timeline">Historia</a></li>
+        <li><a href="#goals">Objetivos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <ul>
+        <li><a href="#">Documentos ONU</a></li>
+        <li><a href="#">Agenda 2030</a></li>
+        <li><a href="#">ODS</a></li>
+        <li><a href="#">Informes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">EQUIPO</a></li>
+        <li><a href="#">Italia Montserrat Dorantes Sandoval</a></li>
+        <li><a href="#">Jose Luis Cristen Gonzalez</a></li>
+        <li><a href="#">Carlos Aldair Gonzalez Franzua</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>2024 Agenda 21 - Politica Ambiental Global. Informacion educativa.</p>
+    <p>Datos: Naciones Unidas - UNSD</p>
+  </div>
+
+
+
+
+</footer>
+
+<script>
+  // ===== LOADER =====
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1200);
+  });
+
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ===== INTERSECTION OBSERVER FOR REVEALS =====
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealElements.forEach(el => observer.observe(el));
+
+  // ===== COUNTER ANIMATION =====
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current);
+        }, 25);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ===== PROGRESS BARS =====
+  const progressBars = document.querySelectorAll('.progress-fill');
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const width = bar.dataset.width;
+        setTimeout(() => { bar.style.width = width + '%'; }, 300);
+        progressObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+  progressBars.forEach(b => progressObserver.observe(b));
+
+  // ===== FLOATING PARTICLES =====
+  const canvas = document.createElement('canvas');
+  canvas.id = 'particle-canvas';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  for (let i = 0; i < 40; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 4 + 1,
+      dx: (Math.random() - 0.5) * 0.4,
+      dy: (Math.random() - 0.5) * 0.4,
+      alpha: Math.random() * 0.5 + 0.1,
+      color: ['#2ecc71','#00b894','#00cec9','#a8f0c6','#f9ca24'][Math.floor(Math.random()*5)]
+    });
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  // ===== SMOOTH HOVER TILT ON CARDS =====
+  document.querySelectorAll('.pillar-card, .goal-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      card.style.transform = `perspective(800px) rotateX(${-y}deg) rotateY(${x}deg) translateY(-8px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+
+</body>
+</html>
+```
